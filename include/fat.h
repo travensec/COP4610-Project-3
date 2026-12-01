@@ -63,3 +63,6 @@ DirRecord *read_directory(FAT32 *fs, uint32_t dir_cluster, size_t *count);
 
 bool find_entry(FAT32 *fs, uint32_t dir_cluster, const char *name,
                 DirEntry *out, long *offset_out);
+
+uint32_t read_file_data(FAT32 *fs, uint32_t first_cluster, uint32_t offset,
+                        uint32_t len, uint8_t *buf);

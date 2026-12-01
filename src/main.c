@@ -95,6 +95,16 @@ int main(int argc, char * argv[])
 				cmd_lsof();
 			else
 				printf("Usage: lsof\n");
+		} else if (!strcmp(tokens->items[0], "lseek")) {
+			if (tokens->size == 3)
+				cmd_lseek(image, tokens->items[1], tokens->items[2]);
+			else
+				printf("Usage: lseek [FILENAME] [OFFSET]\n");
+		} else if (!strcmp(tokens->items[0], "read")) {
+			if (tokens->size == 3)
+				cmd_read(image, tokens->items[1], tokens->items[2]);
+			else
+				printf("Usage: read [FILENAME] [SIZE]\n");
 		} else {
 			printf("%s: command not found\n", tokens->items[0]);
 		}

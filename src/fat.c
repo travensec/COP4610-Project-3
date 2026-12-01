@@ -138,3 +138,33 @@ bool find_entry(FAT32 *fs, uint32_t dir_cluster, const char *name,
     free(records);
     return found;
 }
+
+
+
+//reads len bytes of a file into buf, starting offset bytes into the file
+//clusters can be scattered, so: skip offset / cluster_size clusters through the FAT,
+//start offset % cluster_size bytes into that one, then go cluster by cluster
+//returns bytes actually read (less than len only if the chain ends early)
+uint32_t read_file_data(FAT32 *fs, uint32_t first_cluster, uint32_t offset,
+                        uint32_t len, uint8_t *buf){
+    uint32_t csize = cluster_size(fs);
+    uint32_t cluster = first_cluster;
+    uint32_t done = 0;
+
+    for(uint32_t i = 0; i < offset / csize && !is_end_of_chain(cluster); i++){
+        cluster = get_next_cluster(fs, cluster);
+    }
+    
+    uint32_t pos = offset % csize;  //where to start in the current cluster
+    while(done < len && !is_end_of_chain(cluster)){
+        uint32_t chunk = csize - pos;  //bytes left in this cluster
+        if(chunk > len - done) chunk = len - done;
+
+        fseek(fs->image, cluster_offset(fs, cluster) + pos, SEEK_SET);
+        if (fread(buf + done, 1, chunk, fs->image) != chunk) break;
+        done += chunk;
+        pos = 0;  //later clusters get read from the start
+        cluster = get_next_cluster(fs, cluster);
+    }
+    return done;
+}
