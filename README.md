@@ -3,38 +3,38 @@
 [Description]
 
 ## Group Members
-- **John Doe**: jd19@fsu.edu
-- **Jane Smith**: js19@fsu.edu
-- **Alex Brown**: ab19@fsu.edu
+- **Alexey Cherepanov**: ac23i@fsu.edu
+- **Devan Erle**: de24a@fsu.edu
+- **Traven Martini**: tvm23a@fsu.edu
 ## Division of Labor
 
 ### Part 1: Mounting the Image
-- **Responsibilities**: [Description]
-- **Assigned to**: Devan Erle
+- **Responsibilities**: Read the image file and implement the correct structure to store the format of FAT32 and how to navigate it; implement exiting the program and greeting user
+- **Assigned to**: Devan Erle, Traven Martini
 
 ### Part 2: Navigation
-- **Responsibilities**: [Description]
-- **Assigned to**: Jane Smith
+- **Responsibilities**: Implement _cd_ and _ls_ commands
+- **Assigned to**: Alexey Cherepanov, Traven Martini
 
 ### Part 3: Create
-- **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown
+- **Responsibilities**: Implement _mkdir_ and _create_ commands
+- **Assigned to**: Traven Martini, Devan Erle
 
 ### Part 4: Read
-- **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown, Jane Smith
+- **Responsibilities**: Implement _open_ (with flags), _close_, _lsof_, _lseek_, _read_ commands
+- **Assigned to**: Alexey Cherepanov
 
 ### Part 5: Update
-- **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown, Jane Smith
+- **Responsibilities**: Implement _write_, _mv_ commands
+- **Assigned to**: Alexey Cherepanov, Devan Erle
 
 ### Part 6: Delete
-- **Responsibilities**: [Description]
-- **Assigned to**: Jane Smith
+- **Responsibilities**: Implement _rm_ and _rmdir_ commands
+- **Assigned to**: Devan Erle, Alexey Cherepanov
 
 ### Extra Credit
-- **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown
+- **Responsibilities**: ---
+- **Assigned to**: Devan Erle, Alexey Cherepanov, Traven Martini
 
 ## File Listing
 ```
@@ -88,7 +88,7 @@ This will run the program ...
 
 | Date       | Work Completed / Notes |
 |------------|------------------------|
-| XXXX-XX-XX | [info]  |
+| 2026-11-25 | [Implemented part 2 of the project (cd and ls commands) after learning more about FAT32 spec sheet. Implemented minor changes to part 1]  |
 
 ## Bugs
 - **Bug 1**: This is bug 1.
