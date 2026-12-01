@@ -2,6 +2,7 @@
 #include "imager.h"
 #include "navigation.h"
 #include "create.h"
+#include "openfile.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -79,6 +80,21 @@ int main(int argc, char * argv[])
 				cmd_creat(image, tokens->items[1]);
 			else
 				printf("Usage: creat [FILENAME]\n");
+		} else if (!strcmp(tokens->items[0], "open")) {
+			if (tokens->size == 3)
+				cmd_open(image, tokens->items[1], tokens->items[2]);
+			else
+				printf("Usage: open [FILENAME] [FLAGS]\n");
+		} else if (!strcmp(tokens->items[0], "close")) {
+			if (tokens->size == 2)
+				cmd_close(image, tokens->items[1]);
+			else
+				printf("Usage: close [FILENAME]\n");
+		} else if (!strcmp(tokens->items[0], "lsof")) {
+			if (tokens->size == 1)
+				cmd_lsof();
+			else
+				printf("Usage: lsof\n");
 		} else {
 			printf("%s: command not found\n", tokens->items[0]);
 		}
