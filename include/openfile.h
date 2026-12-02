@@ -7,6 +7,7 @@
 #define MAX_OPEN_FILES 10  //spec says max 10 open files
 
 bool is_file_open(uint32_t dir_cluster, const char *name);
+bool dir_has_open_files(uint32_t dir_cluster);
 
 void cmd_open(FAT32 *fs, const char *name, const char *flag);
 void cmd_close(FAT32 *fs, const char *name);

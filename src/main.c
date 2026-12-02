@@ -3,6 +3,7 @@
 #include "navigation.h"
 #include "create.h"
 #include "openfile.h"
+#include "delete.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -105,6 +106,16 @@ int main(int argc, char * argv[])
 				cmd_read(image, tokens->items[1], tokens->items[2]);
 			else
 				printf("Usage: read [FILENAME] [SIZE]\n");
+		} else if (!strcmp(tokens->items[0], "rm")) {
+			if (tokens->size == 2)
+				cmd_rm(image, tokens->items[1]);
+			else
+				printf("Usage: rm [FILENAME]\n");
+		} else if (!strcmp(tokens->items[0], "rmdir")) {
+			if (tokens->size == 2)
+				cmd_rmdir(image, tokens->items[1]);
+			else
+				printf("Usage: rmdir [DIRNAME]\n");
 		} else {
 			printf("%s: command not found\n", tokens->items[0]);
 		}

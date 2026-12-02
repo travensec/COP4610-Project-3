@@ -44,6 +44,15 @@ bool is_file_open(uint32_t dir_cluster, const char *name){
     return find_open(dir_cluster, name) >= 0;
 }
 
+//true if any open file lives in that directory (used by rmdir)
+bool dir_has_open_files(uint32_t dir_cluster){
+    for(int i = 0; i < MAX_OPEN_FILES; i++){
+        if(open_files[i].used && open_files[i].dir_cluster == dir_cluster)
+            return true;
+    }
+    return false;
+}
+
 //flag -> read/write permissions; false if invalid flag
 static bool parse_flag(const char *flag, bool *can_read, bool *can_write){
     *can_read = (strcmp(flag, "-r") == 0 || strcmp(flag, "-rw") == 0
