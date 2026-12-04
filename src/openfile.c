@@ -1,5 +1,6 @@
 #include "openfile.h"
 #include "fat.h"
+#include "update.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -224,4 +225,35 @@ void cmd_read(FAT32 *fs, const char *name, const char *size_str){
     printf("\n");
     file->offset += bytes_read;
     free(buffer);
+}
+
+//write FILENAME "STRING": writes at offset (overwrites), grows the file if needed
+void cmd_write(FAT32 *fs, const char *name, const char *text){
+    DirEntry entry;
+    uint32_t len = strlen(text);
+
+    OpenFile *file = get_open_file(fs, "write", name);
+    if(!file) return;
+    if(!file->can_write){
+        printf("write: %s: File is not open for writing\n", name);
+        return;
+    }
+    if(len == 0) return;  //"" = nothing to write
+
+    load_entry(fs, file, &entry);
+    uint32_t first = entry_first_cluster(&entry);
+    uint32_t written = write_file_data(fs, &first, file->offset, (const uint8_t *)text, len);
+    if(written < len)
+        printf("write: %s: Image is full, only %u bytes written\n", name, written);
+
+    //update the dir entry: first cluster (new if the file was empty) & size if it grew
+    entry.DIR_FstClusHI = first >> 16;
+    entry.DIR_FstClusLO = first & 0xFFFF;
+    if(file->offset + written > entry.DIR_FileSize)
+        entry.DIR_FileSize = file->offset + written;
+    fseek(fs->image, file->entry_offset, SEEK_SET);
+    fwrite(&entry, sizeof(DirEntry), 1, fs->image);
+    fflush(fs->image);
+
+    file->offset += written;
 }

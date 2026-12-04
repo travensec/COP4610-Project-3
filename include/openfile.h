@@ -14,3 +14,4 @@ void cmd_close(FAT32 *fs, const char *name);
 void cmd_lsof(void);
 void cmd_lseek(FAT32 *fs, const char *name, const char *offset_str);
 void cmd_read(FAT32 *fs, const char *name, const char *size_str);
+void cmd_write(FAT32 *fs, const char *name, const char *text);

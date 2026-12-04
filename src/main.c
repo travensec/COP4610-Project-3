@@ -4,11 +4,23 @@
 #include "create.h"
 #include "openfile.h"
 #include "delete.h"
+#include "update.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #define BUF_LEN 1000
+
+
+//returns the text between the first and last " in the line, NULL otherwise
+static char *get_quoted(char *input){
+	char *start = strchr(input, '"');
+	char *end = strrchr(input, '"');
+
+	if (start == NULL || end == start) return NULL;
+	*end = '\0';
+	return start + 1;
+}
 
 int main(int argc, char * argv[])
 {
@@ -116,6 +128,19 @@ int main(int argc, char * argv[])
 				cmd_rmdir(image, tokens->items[1]);
 			else
 				printf("Usage: rmdir [DIRNAME]\n");
+		} else if (!strcmp(tokens->items[0], "write")) {
+			char *text = NULL;
+			if (tokens->size >= 3 && tokens->items[2][0] == '"')
+				text = get_quoted(input);
+			if (text != NULL)
+				cmd_write(image, tokens->items[1], text);
+			else
+				printf("Usage: write [FILENAME] \"[STRING]\"\n");
+		} else if (!strcmp(tokens->items[0], "mv")) {
+			if (tokens->size == 3)
+				cmd_mv(image, tokens->items[1], tokens->items[2]);
+			else
+				printf("Usage: mv [SOURCE] [DEST]\n");
 		} else {
 			printf("%s: command not found\n", tokens->items[0]);
 		}
