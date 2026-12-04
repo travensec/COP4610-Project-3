@@ -19,7 +19,7 @@ static uint32_t next_or_alloc(FAT32 *fs, uint32_t cluster){
 }
 
 //writes len bytes into a file starting at offset, growing the cluster chain if needed
-//*first_cluster gets set if the file had no clusters yet (empty file from creat)
+//*first_cluster gets set if the file from creat is empty
 //same walk as read_file_data: skip offset / cluster_size clusters, then go chunk by chunk
 //returns bytes written (less than len only if the image runs out of space)
 uint32_t write_file_data(FAT32 *fs, uint32_t *first_cluster, uint32_t offset,
