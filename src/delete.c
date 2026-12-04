@@ -16,7 +16,7 @@ static void free_chain(FAT32 *fs, uint32_t cluster)
 }
 
 // Marks a directory entry as deleted, plus any long-name entries right before it
-static void delete_entry(FAT32 *fs, long offset)
+void delete_entry(FAT32 *fs, long offset)
 {
     long data_start = cluster_offset(fs, 2);
     long cluster_start = offset - (offset - data_start) % cluster_size(fs);
