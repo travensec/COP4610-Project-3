@@ -14,7 +14,8 @@ int main(int argc, char * argv[])
 		return -1; //error
     }
 
-	FAT32 * image = mount_image(argv[1]); // Pointer to FAT32 object with info about the img file
+	// Pointer to FAT32 object with info about the img file
+	FAT32 * image = mount_image(argv[1]);
 
     if(image == NULL) {   // Error case
 		free(image);
@@ -28,12 +29,8 @@ int main(int argc, char * argv[])
 		printf("%s/> ", image->cwd_path);
 
 		char *input = get_input();
-		//printf("whole input: %s\n", input);
 
 		tokenlist *tokens = get_tokens(input);
-		// for (int i = 0; i < tokens->size; i++) {
-		// 	printf("token %d: (%s)\n", i, tokens->items[i]);
-		// }
 
 		// Handle exit command
 		if (tokens->size == 1 && !strcmp(tokens->items[0], "exit"))
