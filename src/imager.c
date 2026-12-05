@@ -5,13 +5,12 @@
 
 // Keep track of loaded image name, for shell
 static char loaded_image_name[256] = {0};
-//char cwd_name[256] = "/";
 
 FAT32 * mount_image(char * input)
 {
     FILE * image;
     if((image = fopen(input, "r+")) == NULL) {   // r+ to open file for read, write, and append
-        printf("%s does not exist\n.", input);
+        printf("%s does not exist.\n", input);
         return NULL;
     }
 
