@@ -10,14 +10,14 @@ A C shell utility that can execute basic operations and commands on a FAT32 imag
 
 ### Part 1: Mounting the Image
 - **Responsibilities**: Read the image file and implement the correct structure to store the format of FAT32 and how to navigate it; implement exiting the program and greeting user
-- **Assigned to**: Devan Erle, Traven Martini
+- **Assigned to**: Devan Erle
 
 ### Part 2: Navigation
 - **Responsibilities**: Implement _cd_ and _ls_ commands
 - **Assigned to**: Alexey Cherepanov, Traven Martini
 
 ### Part 3: Create
-- **Responsibilities**: Implement _mkdir_ and _create_ commands
+- **Responsibilities**: Implement _mkdir_ and _creat_ commands
 - **Assigned to**: Traven Martini, Devan Erle
 
 ### Part 4: Read
@@ -30,7 +30,7 @@ A C shell utility that can execute basic operations and commands on a FAT32 imag
 
 ### Part 6: Delete
 - **Responsibilities**: Implement _rm_ and _rmdir_ commands
-- **Assigned to**: Devan Erle, Alexey Cherepanov
+- **Assigned to**: Traven Martini, Devan Erle, Alexey Cherepanov
 
 ### Extra Credit
 - **Responsibilities**: ---
@@ -70,11 +70,10 @@ COP4610-Project-3/
 ## How to Compile & Execute
 
 ### Requirements
-- **Compiler**: e.g., `gcc` for C/C++, `rustc` for Rust.
-- **Dependencies**: List any libraries or frameworks necessary (rust only).
+- **Compiler**: `gcc` (C99)
+- **Dependencies**: None (standard C library only)
 
 ### Compilation
-For a C/C++ example:
 ```bash
 make
 ```
@@ -122,7 +121,9 @@ Supported commands:
 
 | Date       | Work Completed / Notes |
 |------------|------------------------|
-| XXXX-XX-XX | [info]  |
+| 2026-11-17 | [Created the GitHub repository, pushed the starter files, and submitted the division of labor]  |
+| 2026-11-26 | [Implemented part 3 (mkdir and creat commands), including helper functions for allocating clusters, updating both FATs, and finding free directory entries that parts 5 and 6 reuse]  |
+| 2026-12-02 | [Implemented part 6 (rm and rmdir commands), freeing cluster chains in both FATs and removing long name entries, and tested every error case against the rubric]  |
 
 
 ### [Alexey Cherepanov]
